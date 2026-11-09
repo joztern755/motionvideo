@@ -82,4 +82,4 @@ and "real ending, no fade-out".
 - Josh's feedback: "not visually appealing enough, too plain and bland"; music loop join
   audible at ~20s. Both are now non-negotiables in SKILL.md.
 - Rejected: 16 photo-real Higgsfield plates with AI people ("I wanted motion video, not AI
-  humans"). Never generate AI people again.
+  humans"). Default from now on: no AI people unless Josh asks for them in a video's brief.
