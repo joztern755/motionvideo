@@ -12,7 +12,7 @@ Check **Used before** at the bottom and don't repeat those.
 |---|---|
 | **Stained Glass Pop** | Bold black leading lines, jewel-tone glass panels that light up on the beat; modern, not churchy-old |
 | **Risograph Print** | 2–3 spot inks, misregistration, grain, overprint colour mixing |
-| **Claymation Diorama** | Handmade clay set and characters (Higgsfield 3D clay objects), stop-motion on 2s |
+| **Claymation Diorama** | Handmade clay set and props (code-built or Higgsfield 3D clay objects, never human figures), stop-motion on 2s |
 | **Pop-up Book** | Paper layers fold up from a page, cast shadows, page-turn transitions |
 | **Sticker Bomb** | Die-cut stickers slapped on with a white border, peel-off reveals |
 | **Neon Chalkboard** | Chalk-drawn type and doodles that glow, dust puffs on each stroke |
@@ -81,3 +81,5 @@ and "real ending, no fade-out".
 - Music: lo-fi hip-hop ~86 BPM (ElevenLabs Music v2.5)
 - Josh's feedback: "not visually appealing enough, too plain and bland"; music loop join
   audible at ~20s. Both are now non-negotiables in SKILL.md.
+- Rejected: 16 photo-real Higgsfield plates with AI people ("I wanted motion video, not AI
+  humans"). Never generate AI people again.

@@ -35,6 +35,11 @@ Read `styles.md` (next to this file) before Step 3. It is an **inspiration bank,
 ### 2. Motion graphics, fresh every video (≈90% new, ≤10% reuse)
 - It's a **motion-graphics** video: type, shapes, illustrated or 3D-graphic elements, real
   photos treated graphically. **Not** photo-real AI scenery (Josh rejected that).
+- **Never generate AI images of people**: no AI humans, faces, hands, crowds or "lifestyle"
+  shots. Real people appear only in real photos or footage Josh supplies or approves. AI art
+  (Higgsfield) is optional and only for non-human graphic elements: objects, textures,
+  3D shapes, stickers, abstract or illustrated props. Most videos should need **no** AI images,
+  because the motion graphics are built in code.
 - Every video gets a **new concept, new art direction, new motion language, new transitions,
   new music feel**. Check the "Used before" list at the bottom of `styles.md` and don't
   repeat anything on it except the logos. Invent new styles; don't just recycle the bank.
@@ -134,13 +139,13 @@ Build **4–5 scenes** in the picked combo with the picked music, render them as
 (plus a stills strip), and show them before building the whole video. Each test scene must
 show a different signature move and transition. Stop for notes. Iterate here; it's cheap.
 
-## GATE 4: Higgsfield art, 4 choices per asset (only if the style needs art)
+## GATE 4: Higgsfield art, 4 choices per asset (only if the style needs non-human art; often skip)
 List every asset (graphic objects, 3D clay or toy elements, textures, stickers, illustrated
 plates) with model, prompt and credit cost (`get_cost`). Say the total before spending.
 Generate **exactly 4 options per asset** in one batch, show them numbered 1–4 on a contact
 sheet, and Josh picks by number or "remix 3 warmer" (another batch of 4). Lock the picked
-model, seed and style prompt so later assets match. Prefer graphic or illustrated output
-over photo-real. For video clips, read `get_workflow_instructions` first.
+model, seed and style prompt so later assets match. Graphic or illustrated output only;
+never photo-real, and **never people** (see non-negotiable 2). For video clips, read `get_workflow_instructions` first.
 
 ## GATE 5: Stills
 One still per scene, rendered by the renderer (not mocked), as a contact sheet with a
