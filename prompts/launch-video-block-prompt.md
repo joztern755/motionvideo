@@ -4,6 +4,7 @@ Length: [30]s · Ratio: [9:16] · Platforms: [IG, TikTok, X]
 Source material: [transcript / footage / audio / photos / none] (paste or attach below)
 Names on screen: [anonymous / first names / full names]
 Photos OK to post: [yes / no / only these: …]
+AI people: [no (default) / yes, for: …]
 The one thing to remember: [ ]
 3 key points in order: [1] [2] [3]
 CTA: [Join Alpha this Sunday] · Date/time on screen: [none / Sun 16 Nov, 12pm]
