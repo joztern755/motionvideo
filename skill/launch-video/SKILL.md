@@ -110,11 +110,11 @@ Little real-life details make the video feel like real people, not an ad:
 3. **Higgsfield MCP:** load via ToolSearch, check `balance`. Plan limit: **8 concurrent jobs**
    (submit in waves). Use `get_cost: true` to quote before spending.
 4. **21st.dev Magic MCP:** optional; only for app-UI videos.
-5. **OpenMotion (optional renderer, locked down).** Only ever use Josh's fork
-   `github.com/joztern755/openmotion`, checked out at the reviewed commit
-   **`05a28737dc8e12da3909219b81eda812c99a112e`** (27 Nov 2026), Apache-2.0.
-   - **No updates:** never fetch, pull, merge or sync from `nexu-io/openmotion`. Don't
-     suggest "Sync fork". A newer commit needs Josh's explicit OK and a fresh safety review.
+5. **OpenMotion (optional renderer, locked down).** Only ever use Josh's private copy
+   `github.com/joztern755/openmotion-snapshot` (not a fork) of the reviewed commit
+   **`05a28737dc8e12da3909219b81eda812c99a112e`** (27 Nov 2026), Apache-2.0. Before use, check
+   `git rev-parse HEAD^{tree}` = **`0d50bd0803d2edea4e632730593fd636d2d9b68e`**; if it differs, stop.
+   - **No updates:** never fetch, pull, merge or sync from `nexu-io/openmotion`, and never fork it. A newer commit needs Josh's explicit OK and a fresh safety review.
    - **No downloads from OpenMotion:** don't run `install.sh` or `npx skills add nexu-io/...`,
      don't install `@openmotion/*` npm packages, don't connect their Cloud MCP, sign in to
      open-design.ai or use their OAuth, don't fetch their release media or LFS files, and

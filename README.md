@@ -14,8 +14,9 @@ Motion-graphics social videos for **Kingdomcity / Alpha**, made with Claude Code
 | `videos/001-testimony-funpromo/` | Video #1: Remotion project, assets, music and final render. |
 
 ## OpenMotion (optional, locked down)
-- Fork: `joztern755/openmotion`, pinned to reviewed commit `05a28737dc8e12da3909219b81eda812c99a112e` (27 Nov 2026, Apache-2.0).
-- **No updates:** never click "Sync fork" or pull from `nexu-io/openmotion`.
+- Copy: `joztern755/openmotion-snapshot` (plain private repo, **not a fork**, so there's no "Sync fork" button). It holds reviewed commit `05a28737dc8e12da3909219b81eda812c99a112e` (27 Nov 2026, Apache-2.0).
+- **Verify any copy** before use: `git rev-parse HEAD^{tree}` must equal `0d50bd0803d2edea4e632730593fd636d2d9b68e` (the exact reviewed file tree).
+- **No updates:** never pull from `nexu-io/openmotion`.
 - **No downloads from OpenMotion:** no install script, no `npx skills add`, no `@openmotion/*` npm packages, no Cloud MCP or open-design.ai sign-in, no release media.
 - **Telemetry off:** always run with `OPENMOTION_TELEMETRY=0 DO_NOT_TRACK=1`.
 - **Don't use** the `web-clone` scraping tools or "recreate" on other people's videos.
