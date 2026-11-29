@@ -15,7 +15,7 @@ Motion-graphics social videos for **Kingdomcity / Alpha**, made with Claude Code
 
 ## OpenMotion (optional, locked down)
 - Copy: `joztern755/openmotion-snapshot` (plain private repo, **not a fork**, so there's no "Sync fork" button). It holds reviewed commit `05a28737dc8e12da3909219b81eda812c99a112e` (27 Nov 2026, Apache-2.0).
-- **Verify any copy** before use: `git rev-parse HEAD^{tree}` must equal `0d50bd0803d2edea4e632730593fd636d2d9b68e` (the exact reviewed file tree).
+- **Verify before use:** in the snapshot, `git rev-parse HEAD^{tree}` must equal `9f3fbf477fce37940f842a33963a163f84de52ec`. It is the reviewed source tree `0d50bd08…` minus 272 empty media placeholders plus `SNAPSHOT.md` (see that file).
 - **No updates:** never pull from `nexu-io/openmotion`.
 - **No downloads from OpenMotion:** no install script, no `npx skills add`, no `@openmotion/*` npm packages, no Cloud MCP or open-design.ai sign-in, no release media.
 - **Telemetry off:** always run with `OPENMOTION_TELEMETRY=0 DO_NOT_TRACK=1`.
