@@ -19,7 +19,7 @@ Audio: 2:53, 48 kHz stereo mp3. Transcribed locally (Whisper medium, English). T
 [  41.7-  48.4] Yeah, so I think a very practical, good way for me to explain things that I know,
 [  48.4-  52.1] but maybe I can't explain as well, but with Alpha, it just teaches me how to
 [  52.1-  58.1] communicate to someone who doesn't know about Christianity.
-[  58.5-  59.5] Lennart?
+[  58.5-  59.5] Leonard?
 [  59.5-  65.3] I think Alpha really taught me how to communicate faith much better, especially to people and
 [  65.3-  68.3] being more sensitive in the challenges that they go through.
 [  68.3-  72.1] Another thing with Alpha is that it's very structured in the way that it deals with
