@@ -33,8 +33,8 @@ export const B4Ryan: React.FC<{s: Scene}> = ({s}) => {
     const letters = [...T].map((c, i) => {
       const lx = x;
       x += textW(c, size) - 0.02 * size;
-      const a = st(2) - 2 + i * 1.1;
-      const sp = spr(f, a, 9, 220, 0.6);
+      const a = st(2) - 2 + i * 0.6;
+      const sp = spr(f, a, 10, 260, 0.5);
       return (
         <span key={i} style={{position: 'absolute', left: lx, top: 0, ...bigStyle(size, INK), transform: `translateY(${(1 - sp) * -260}px) rotate(${(1 - Math.min(1, sp)) * -30}deg)`, opacity: f >= a ? 1 : 0}}>
           {c}

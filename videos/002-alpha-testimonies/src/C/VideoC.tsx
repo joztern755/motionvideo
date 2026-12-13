@@ -114,7 +114,7 @@ export const VideoC: React.FC = () => {
       <FrostSwipe at={S('r2').from} />
       <Vignette strength={0.45} />
       <Grain opacity={0.07} />
-      <AudioMix k="C" sfx={sfx} />
+      <AudioMix k="C" sfx={sfx} musicGain={0.85} />
     </AbsoluteFill>
   );
 };
