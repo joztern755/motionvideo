@@ -5,18 +5,23 @@ import {ease, prog} from '../lib/anim';
 import {bigStyle, Chrome, INK, mono, Paper, RED, Rise, useF} from './kit';
 
 // Hook: the question everyone has, typed live (with a real typo), struck out in red, then answered.
-// Keystroke schedule: [frame, text-after-keystroke]
+// Keystroke schedule: [frame, text-after-keystroke]. v1.1: normal reading pace for the 161-frame opening
+// (v1 typed one key per frame and was too fast to read).
 const KEYS: [number, string][] = (() => {
   const out: [number, string][] = [];
   const a = 'WHAT DO I EVEN SYA';
-  for (let i = 1; i <= a.length; i++) out.push([1 + i, a.slice(0, i)]);
-  out.push([24, 'WHAT DO I EVEN SY']);
-  out.push([26, 'WHAT DO I EVEN S']);
-  out.push([29, 'WHAT DO I EVEN SA']);
-  out.push([30, 'WHAT DO I EVEN SAY']);
-  out.push([31, 'WHAT DO I EVEN SAY?']);
+  const jit = [0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0]; // human rhythm, not a metronome
+  for (let i = 1; i <= a.length; i++) out.push([1 + i * 2 + jit[i - 1], a.slice(0, i)]);
+  out.push([45, 'WHAT DO I EVEN SY']);
+  out.push([47, 'WHAT DO I EVEN S']);
+  out.push([50, 'WHAT DO I EVEN SA']);
+  out.push([52, 'WHAT DO I EVEN SAY']);
+  out.push([54, 'WHAT DO I EVEN SAY?']);
   return out;
 })();
+export const STRIKE_AT = 64;
+export const SHOT2_AT = 96;
+export const L2_AT = [96, 104, 113, 119];
 export const KEY_FRAMES = KEYS.map((k) => k[0]);
 
 const typed = (f: number) => {
@@ -38,11 +43,11 @@ export const B1Hook: React.FC<{s: Scene}> = ({s}) => {
     return part;
   });
   const lastIdx = shown.reduce((a, p, i) => (p.length ? i : a), 0);
-  const idle = f < 2 || f > 31;
+  const idle = f < 3 || f > 54;
   const cursorOn = idle ? Math.floor(f / 8) % 2 === 0 : true;
-  const strike = prog(f, 34, 41, ease.expoOut);
-  const note = prog(f, 38, 44, ease.out);
-  const shot2 = f >= 45;
+  const strike = prog(f, STRIKE_AT, STRIKE_AT + 7, ease.expoOut);
+  const note = prog(f, STRIKE_AT + 4, STRIKE_AT + 12, ease.out);
+  const shot2 = f >= SHOT2_AT;
   const SZ = 230;
   const press = KEY_FRAMES.includes(f) ? 1 : 0;
 
@@ -74,16 +79,16 @@ export const B1Hook: React.FC<{s: Scene}> = ({s}) => {
   }
 
   const L2 = [
-    {t: '7 PEOPLE.', at: 45, c: INK},
-    {t: '1 TABLE.', at: 50, c: INK},
-    {t: 'REAL', at: 58, c: RED},
-    {t: 'ANSWERS.', at: 62, c: RED},
+    {t: '7 PEOPLE.', at: L2_AT[0], c: INK},
+    {t: '1 TABLE.', at: L2_AT[1], c: INK},
+    {t: 'REAL', at: L2_AT[2], c: RED},
+    {t: 'ANSWERS.', at: L2_AT[3], c: RED},
   ];
-  const g = f - 45;
+  const g = f - SHOT2_AT;
   return (
     <Paper>
       <Chrome gf={s.from + f} />
-      <AbsoluteFill style={{transform: `scale(${1.04 - 0.04 * prog(g, 0, 30, ease.out)})`, transformOrigin: '20% 40%'}}>
+      <AbsoluteFill style={{transform: `scale(${1.04 - 0.04 * prog(g, 0, 50, ease.out)})`, transformOrigin: '20% 40%'}}>
         <div style={{position: 'absolute', left: 80, top: 420}}>
           {L2.map((l, i) => (
             <div key={i} style={{height: 172}}>
@@ -93,7 +98,7 @@ export const B1Hook: React.FC<{s: Scene}> = ({s}) => {
             </div>
           ))}
         </div>
-        <div style={{position: 'absolute', left: 80, top: 1150, ...mono(26, INK), opacity: prog(f, 62, 70)}}>
+        <div style={{position: 'absolute', left: 80, top: 1150, ...mono(26, INK), opacity: prog(f, L2_AT[3] + 4, L2_AT[3] + 12)}}>
           5 VOICES <span style={{color: RED}}>/</span> IN THEIR OWN WORDS
         </div>
       </AbsoluteFill>

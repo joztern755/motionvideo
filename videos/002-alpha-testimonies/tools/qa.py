@@ -7,6 +7,7 @@ k, vid, out = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(out, exist_ok=True)
 d = json.load(open(os.path.join(ROOT, 'src/data/data.json')))
 scenes = d['videos'][k]['scenes']
+NF = d['videos'][k].get('frames', 900)  # A/C 900, B 1008
 probe = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', vid], capture_output=True, text=True).stdout)
 v = [s for s in probe['streams'] if s['codec_type'] == 'video'][0]
 a = [s for s in probe['streams'] if s['codec_type'] == 'audio']
@@ -29,13 +30,13 @@ cv2.imwrite(f'{out}/transitions.jpg', np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY
 # QR decode from several end-card frames (full res)
 det = cv2.QRCodeDetector()
 ok_frames = []
-for fr in range(scenes[-1]['from'] + 26, 900, 15):
+for fr in range(scenes[-1]['from'] + 26, NF, 15):
     cap.set(cv2.CAP_PROP_POS_FRAMES, fr)
     ok, img = cap.read()
     data, pts, _ = det.detectAndDecode(img)
     ok_frames.append((fr, data))
 good = [fr for fr, dd in ok_frames if dd == 'https://kingdomcity.com/alpha']
-print(f"QR decoded on {len(good)}/{len(ok_frames)} end-card frames; first={good[0] if good else None} -> held {(900 - good[0]) / 30:.2f}s" if good else f"QR FAILED {ok_frames}")
+print(f"QR decoded on {len(good)}/{len(ok_frames)} end-card frames; first={good[0] if good else None} -> held {(NF - good[0]) / 30:.2f}s" if good else f"QR FAILED {ok_frames}")
 # audio
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', vid, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout
 x = np.frombuffer(raw, np.float32)

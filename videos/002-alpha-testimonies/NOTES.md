@@ -32,3 +32,15 @@ Three full versions of one brief, built for Josh to choose from. Each is 30s, 10
   (filtered noise, no pitch). Same file name and cue points; every other SFX and the QR are byte-identical. Audio was re-rendered
   and remuxed into the v1 mp4s (video stream untouched). QA: QR 9/9 on all three; A −17.04 / B −17.34 / C −17.49 LUFS.
   Avoid sine-cluster "sparkle" chimes in future videos.
+- **2026-12-13, Josh's notes round 2:**
+  - **Music: track 3 for all three.** A and B were re-timed onto track 3's 90 BPM grid (`tools/gen_data.py` CFG). A and C: 30s, music
+    from 4 beats in (80 frames). **B is now 33.6s (1008 frames)**: it plays the whole of track 3 from 0s, so the end card lands on the
+    track's final hit (~29s) and the music decays to silence by ~33.5s.
+  - **B opening at reading pace** (Josh: "accelerated so fast I haven't even read"): 161 frames (was 76). Natural typing pace, ~1s
+    holds on "LET THEM TELL YOU." and on "7 PEOPLE. 1 TABLE. REAL ANSWERS." **Never rush text to fit a length; lengthen the video instead.**
+  - B's photo scene keeps its full length and the original word-mosaic pace (140 frames; an interim 22% speed-up was reverted at Josh's request).
+  - **Transition SFX** (whoosh, swipe, flare): replaced the synth versions with licensed Epidemic Sound "Swooshes, Whoosh, Classic, Airy,
+    Cinematic" (id 5ee53a73-e569-4517-8f13-7e36a47b15e6), downloaded once per video via Higgsfield (`public/sfx/licensed/<A|B|C>/`;
+    `es-transition-<k>.mp3` is that video's 320 kbps download). Three cuts per video: full sweep (whoosh), short highpassed (swipe),
+    bright highpassed (flare), each level-matched to the v1 peaks. `AudioMix` LEAD offsets put each file's peak where the v1 sound peaked.
+    Licence covers that video only: download again for any new video.

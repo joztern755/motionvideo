@@ -38,6 +38,14 @@ SPEAKERS = [
 
 # v1 used track-1 (A) and track-2 (B); Josh chose track 3 for all three on 2026-12-13.
 TRACKS = {"A": "music/track-3.mp3", "B": "music/track-3.mp3", "C": "music/track-3.mp3"}
+# Per-video length and pacing. B runs the whole of track 3 (music from 0s; it decays to silence by ~33.5s) so its
+# two-shot opening reads at normal speed and its photo scene keeps its full length (Josh, 2026-12-13).
+# A and C: 30s, music starts 4 beats in. Beat times are track times; with an integer-beat offset the same grid holds.
+CFG = {
+    "A": {"total": 30.0, "hook_min": 2.45, "photo_min": 4.1},
+    "B": {"total": 33.6, "hook_min": 5.3, "photo_min": 4.5},
+    "C": {"total": 30.0, "hook_min": 2.45, "photo_min": 4.1},
+}
 
 
 def beat_grid(path):
@@ -70,10 +78,11 @@ def snap_up(t, grid):
     return t
 
 
-def timeline(grid):
+def timeline(grid, cfg):
     beats = grid["beats"]
+    TOTAL = cfg["total"]
     lead, tail = 0.15, 0.15
-    t = snap_up(2.45, beats)
+    t = snap_up(cfg["hook_min"], beats)
     scenes = [{"id": "hook", "start": 0.0, "end": t}]
     for c in CLIPS:
         dur = clip_dur(c)
@@ -81,7 +90,7 @@ def timeline(grid):
         end = snap_up(vs + dur + tail, beats)
         scenes.append({"id": c["id"], "start": t, "end": end, "voiceStart": vs, "voiceDur": dur})
         t = end
-    photo_end = snap_up(t + 4.1, beats)
+    photo_end = snap_up(t + cfg["photo_min"], beats)
     if TOTAL - photo_end < 4.8:  # keep >= 4.8s for the end card
         photo_end = max(b for b in beats if b <= TOTAL - 4.8)
     scenes.append({"id": "photo", "start": t, "end": photo_end})
@@ -134,7 +143,8 @@ def main():
     for k, path in TRACKS.items():
         g = beat_grid(path)
         data["videos"][k] = {"track": path, "bpm": round(g["bpm"], 2), "period": g["period"],
-                             "beats": [round(b, 3) for b in g["beats"]], "scenes": timeline(g)}
+                             "beats": [round(b, 3) for b in g["beats"]], "total": CFG[k]["total"],
+                             "frames": round(CFG[k]["total"] * FPS), "scenes": timeline(g, CFG[k])}
     os.makedirs(P("src", "data"), exist_ok=True)
     with open(P("src", "data", "data.json"), "w") as f:
         json.dump(data, f)

@@ -7,7 +7,7 @@ export type Scene = {
   voiceStart?: number; voiceDur?: number; voiceFrom?: number;
 };
 export type VideoKey = 'A' | 'B' | 'C';
-export type VideoData = {track: string; bpm: number; period: number; beats: number[]; scenes: Scene[]};
+export type VideoData = {track: string; bpm: number; period: number; beats: number[]; total: number; frames: number; scenes: Scene[]};
 
 export const DATA = raw as unknown as {
   fps: number; total: number; clips: Clip[];
@@ -18,6 +18,7 @@ export const DATA = raw as unknown as {
 export const FPS = 30;
 export const W = 1080;
 export const H = 1920;
+/** A and C are 30s; B is 33.6s (whole of track 3). Use video(k).frames for a video's own length. */
 export const TOTAL_FRAMES = 900;
 
 // 9:16 safe zone (keep text and key UI inside): top 14%, bottom 20%, right 12%.

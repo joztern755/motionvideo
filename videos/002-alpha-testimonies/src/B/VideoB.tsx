@@ -5,7 +5,7 @@ import {ease, prog, rand} from '../lib/anim';
 import {AudioMix, Sfx} from '../lib/AudioMix';
 import {loadFonts} from '../lib/fonts';
 import {Grain} from '../lib/ui';
-import {B1Hook, KEY_FRAMES} from './B1Hook';
+import {B1Hook, KEY_FRAMES, L2_AT, STRIKE_AT} from './B1Hook';
 import {B2Daniel} from './B2Daniel';
 import {B3Leonard} from './B3Leonard';
 import {B4Ryan} from './B4Ryan';
@@ -129,8 +129,8 @@ export const VideoB: React.FC = () => {
   const Comp = {hook: B1Hook, d1: B2Daniel, le: B3Leonard, r1: B4Ryan, d2: B5Daniel, r2: B6Ryan, photo: B7Photo, cta: B8CTA} as const;
   const sfx: Sfx[] = [
     ...KEY_FRAMES.map((k) => ({at: k, name: 'key', gain: 0.2})),
-    {at: 34, name: 'snap', gain: 0.4},
-    ...[45, 50, 58, 62].map((k) => ({at: k, name: 'tick', gain: 0.35})),
+    {at: STRIKE_AT, name: 'snap', gain: 0.4},
+    ...L2_AT.map((k) => ({at: k, name: 'tick', gain: 0.35})),
     {at: S('d1').from - 8, name: 'swipe', gain: 0.45},
     ...[0, 1, 2, 3].map((i) => ({at: W('d1', i) - 2, name: 'tick', gain: 0.3})),
     {at: W('d1', 4), name: 'stamp', gain: 0.6},
@@ -148,8 +148,8 @@ export const VideoB: React.FC = () => {
     {at: W('r2', 3) - 2, name: 'snap', gain: 0.35},
     {at: W('r2', 7) - 2, name: 'swipe', gain: 0.4},
     {at: W('r2', 9), name: 'boom', gain: 0.55},
-    {at: S('photo').from + 66 - 78, name: 'riser', gain: 0.4}, // 2.6s riser lands on the mosaic -> photo cut
-    {at: S('photo').from + 44, name: 'shimmer', gain: 0.4},
+    {at: S('photo').from + 6, name: 'riser', gain: 0.4},
+    {at: S('photo').from + 56, name: 'shimmer', gain: 0.4},
     {at: S('cta').from - 9, name: 'swipe', gain: 0.5},
     {at: S('cta').from + 20, name: 'stamp', gain: 0.45},
     {at: S('cta').from + 22, name: 'tick', gain: 0.4},
