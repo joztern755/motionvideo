@@ -25,9 +25,9 @@ def t(d):
     return np.arange(int(d * SR)) / SR
 
 
-def bandnoise(d, f0, f1, q=6.0):
+def bandnoise(d, f0, f1, q=6.0, gen=None):
     """Noise through a time-varying 2-pole resonant bandpass (f0 -> f1)."""
-    n = rng.standard_normal(int(d * SR))
+    n = (gen or rng).standard_normal(int(d * SR))
     f = np.geomspace(f0, f1, len(n))
     y = np.zeros_like(n); y1 = y2 = 0.0
     for i in range(len(n)):
@@ -67,13 +67,15 @@ sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 2.3)
 click = bandnoise(0.03, 2500, 800, 1.5); click = np.pad(click, (0, len(sub) - len(click))) * 0.5
 write("boom.wav", fade(sub + click, 0.002, 0.1), -4)
 
-# shimmer: cluster of high partials, fast attack, airy tail
+# shimmer (v2): breathy air bloom for key words. No sine partials, so no bell/chime pitch.
+# v1 was a high sine cluster that read as an annoying bell; replaced on Josh's note.
+# Uses its own rng and burns the 12 draws v1 took, so every sound below stays byte-identical.
+rng.random(12)
+g2 = np.random.default_rng(21)
 d = 1.4; tt = t(d)
-x = np.zeros_like(tt)
-for fr in [2093, 2637, 3136, 3951, 4699, 5274]:
-    x += np.sin(2 * np.pi * fr * tt + rng.uniform(0, 6)) * (1 + 0.3 * np.sin(2 * np.pi * rng.uniform(5, 9) * tt))
-x *= np.exp(-tt * 3.0) * (1 - np.exp(-tt * 60))
-write("shimmer.wav", fade(x, 0.002, 0.1), -14)
+air = bandnoise(d, 1400, 5200, 0.8, g2) * (1 - np.exp(-tt * 35)) * np.exp(-tt * 3.4)
+body = bandnoise(d, 420, 220, 0.7, g2) * (1 - np.exp(-tt * 50)) * np.exp(-tt * 7) * 0.55
+write("shimmer.wav", fade(air + body, 0.004, 0.15), -15)
 
 # tick: crisp UI tick
 d = 0.05; tt = t(d)

@@ -25,3 +25,10 @@ Three full versions of one brief, built for Josh to choose from. Each is 30s, 10
   `tools/gen_adv.py` (Archivo widths), `tools/qa.py` (Gate 6 QA), `tools/stills.mjs` (test stills).
 - **Render:** `npx remotion render src/index.ts <A-SevenThreads|B-TheWords|C-Prism> out/<file>.mp4`
   (+ `--browser-executable=… --concurrency=3` in the cloud container).
+
+## Revisions
+- **2026-12-13, audio only:** Josh found the "occasional bell sound" annoying. The `shimmer` SFX (a high sine cluster, 2–5 kHz,
+  heard as a chime on "real", "transformational", the photo reveal and the A/C openings) is now a breathy, non-tonal air bloom
+  (filtered noise, no pitch). Same file name and cue points; every other SFX and the QR are byte-identical. Audio was re-rendered
+  and remuxed into the v1 mp4s (video stream untouched). QA: QR 9/9 on all three; A −17.04 / B −17.34 / C −17.49 LUFS.
+  Avoid sine-cluster "sparkle" chimes in future videos.
