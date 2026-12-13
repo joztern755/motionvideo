@@ -103,3 +103,8 @@ so its own ending lands before 0:30 (no joins).
   photo on a glass card, edge-on match cut. Transitions: blur dissolve, prism pass-by, flare wipe, frost swipe.
   Music: luminous ambient-electronic, 90 BPM.
 - Unused board options: Dawn Duotone art style; music track 4 (gospel-house, came back 56s long).
+- **Revision round (Josh's notes):** the chime "shimmer" accent was hated, so it's now a non-tonal air bloom.
+  The home-made whoosh/swipe/flare were hated too, so they're now one licensed Epidemic Sound cinematic whoosh
+  (Swooshes, Whoosh, Classic, Airy, Cinematic). Josh preferred **track 3 for all three**, so A and B were
+  re-timed to its 90 BPM grid. B's opening was too fast to read, so B is now 33.6s on the whole of track 3
+  (opening 5.4s), with its photo mosaic at full pace.

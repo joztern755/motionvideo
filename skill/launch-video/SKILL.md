@@ -16,7 +16,7 @@ Read `styles.md` (next to this file) before Step 3. It is an **inspiration bank,
 
 ---
 
-## THE THREE NON-NEGOTIABLES (check every one before you hand anything over)
+## THE FOUR NON-NEGOTIABLES (check every one before you hand anything over)
 
 ### 1. Seamless music
 - Generate the track **already longer than the video** (video length + 3s) with a **real
@@ -60,6 +60,42 @@ Read `styles.md` (next to this file) before Step 3. It is an **inspiration bank,
   overshoot and settle. Nothing sits dead on screen for more than ~0.5s.
 - Aim for visually captivating: contrast in scale (huge word vs tiny detail), colour pops
   on the beat, at least one "wow" moment per video (a big reveal, a match cut, a 3D turn).
+
+### 4. Readable pacing (never rush)
+Josh: "accelerated so fast I haven't even read… Who ask u to rush everything?"
+- Every line of on-screen text must be readable at normal speed: typing at ~2 frames per key with a human rhythm,
+  then a **hold of ~1s after the last line lands** before the next shot. Two text shots never share a 2.7s hook.
+- **Never compress, speed up or cut existing scenes/animations to fit a length** without asking. If the content
+  doesn't fit, make the video longer (tell Josh plainly, e.g. "B is now 33.6s") rather than rush anything.
+- Never change the music's tempo. Cuts follow the music: re-time the video to the track's real beat grid.
+
+---
+
+## Sound design (Josh's standing notes)
+- **No bell, chime, "sparkle" or sine-cluster accents, ever.** Before using any synthesized accent, check its
+  spectrum: pitched peaks (a high peak-to-median ratio) mean it will read as a bell, so reject it. Use non-tonal air or noise.
+- **Transition sounds (whooshes, swishes, flashes) come from the licensed Epidemic Sound library** via Higgsfield,
+  not home-made noise sweeps (Josh rejected those as cheap):
+  1. `search_sound_effects` with a natural-language description; pick 4 candidates (avoid "tonal" ones).
+  2. `preview_sound_effect` each, fetch the previews, check that none has pitched peaks, and send all 4 to Josh to pick by number.
+  3. `download_sound_effect` at `high` quality **once per video** (the licence covers one track in one video;
+     never reuse a previous video's download). Keep each video's copy in `public/sfx/licensed/<video>/`.
+  4. Cut variants from that one file (full sweep, short highpassed swish, bright highpassed flash), level-match them,
+     and offset each so its **peak lands exactly on the cut**.
+  - The file host `pdn.epidemicsound.com` must be in the environment's allowed hosts (`update_environment`).
+
+---
+
+## Delivering files to Josh
+In-app file cards are too slow for him to download. After **every** output (renders, stills, previews,
+the `.skill` file), commit and push, then give a direct link per file with its size:
+`https://github.com/joztern755/motionvideo/raw/<branch>/<path-in-repo>`, reminding him to be signed in to
+GitHub (the repo is private). Sending the file card as well is fine.
+
+## Source audio / transcripts
+Transcribe locally with `faster-whisper` (model `medium`; decode with ffmpeg to 16 kHz mono first) rather than
+sending people's voices to an outside service. **Force `language="en"`**: auto-detect once heard Malay and
+translated everything. Re-transcribe each final clip to get word timings for word-synced captions.
 
 ---
 
@@ -200,4 +236,4 @@ scenes. If a note is vague, ask which scene and what kind of change.
 2. Append this video's concept, art style, motion style, transitions, signature moves and
    music feel to **"Used before"** in `styles.md`, so the next video avoids them. Then
    re-package the skill (`package_skill.py`) and give Josh the updated `.skill` file to upload.
-3. Tell Josh where the files are, run time, credits spent, and the timestamp of any music edit.
+3. Tell Josh where the files are (direct GitHub download links, see "Delivering files to Josh"), run time, credits spent, and the timestamp of any music edit.
