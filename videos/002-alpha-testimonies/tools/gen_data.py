@@ -36,7 +36,8 @@ SPEAKERS = [
     ("Ryan", 88.4, 118.9), ("Daniel", 122.9, 147.0), ("Alex", 152.0, 166.0),
 ]
 
-TRACKS = {"A": "music/track-1.mp3", "B": "music/track-2.mp3", "C": "music/track-3.mp3"}
+# v1 used track-1 (A) and track-2 (B); Josh chose track 3 for all three on 2026-12-13.
+TRACKS = {"A": "music/track-3.mp3", "B": "music/track-3.mp3", "C": "music/track-3.mp3"}
 
 
 def beat_grid(path):

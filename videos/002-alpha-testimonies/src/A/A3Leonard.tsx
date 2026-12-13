@@ -61,7 +61,7 @@ export const A3Leonard: React.FC<{s: Scene}> = ({s}) => {
      <AbsoluteFill style={{transform: cam, transformOrigin: '96px 1100px'}}>
       <AbsoluteFill style={{transformOrigin: `${ox}px ${oy}px`, transform: `scale(${1 + dive * 16})`}}>
         <Grid f={f} blur={lerp(10, 0, focus)} />
-        <Threads id="a3" f={f + 181} centerY={925} spread={6} amp={14} waveAmp={60} highlight={IDX.leonard} boost={[0, 0, 0, 220 * lvl, 0, 0, 0]} width={2} glow={1.2} />
+        <Threads id="a3" f={f + s.from} centerY={925} spread={6} amp={14} waveAmp={60} highlight={IDX.leonard} boost={[0, 0, 0, 220 * lvl, 0, 0, 0]} width={2} glow={1.2} />
         <div
           style={{
             position: 'absolute',

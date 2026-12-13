@@ -148,8 +148,8 @@ export const VideoB: React.FC = () => {
     {at: W('r2', 3) - 2, name: 'snap', gain: 0.35},
     {at: W('r2', 7) - 2, name: 'swipe', gain: 0.4},
     {at: W('r2', 9), name: 'boom', gain: 0.55},
-    {at: S('photo').from + 6, name: 'riser', gain: 0.4},
-    {at: S('photo').from + 56, name: 'shimmer', gain: 0.4},
+    {at: S('photo').from + 66 - 78, name: 'riser', gain: 0.4}, // 2.6s riser lands on the mosaic -> photo cut
+    {at: S('photo').from + 44, name: 'shimmer', gain: 0.4},
     {at: S('cta').from - 9, name: 'swipe', gain: 0.5},
     {at: S('cta').from + 20, name: 'stamp', gain: 0.45},
     {at: S('cta').from + 22, name: 'tick', gain: 0.4},
@@ -173,7 +173,7 @@ export const VideoB: React.FC = () => {
       <GridDissolve at={S('r2').from} />
       <RedCover at={S('cta').from} />
       <Grain opacity={0.08} blend="multiply" />
-      <AudioMix k="B" sfx={sfx} musicGain={0.78} />
+      <AudioMix k="B" sfx={sfx} musicGain={0.85} />
     </AbsoluteFill>
   );
 };

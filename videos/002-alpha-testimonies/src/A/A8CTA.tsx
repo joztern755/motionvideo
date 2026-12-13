@@ -17,7 +17,7 @@ export const A8CTA: React.FC<{s: Scene}> = ({s}) => {
   const qrSettled = f >= 26;
   return (
     <AbsoluteFill style={{background: NAVY_BG, overflow: 'hidden'}}>
-      <Threads id="a8" f={f + 739} centerY={1700} spread={18} amp={26} waveAmp={50} opacity={0.8} />
+      <Threads id="a8" f={f + s.from} centerY={1700} spread={18} amp={26} waveAmp={50} opacity={0.8} />
       <AbsoluteFill style={{perspective: 1800}}>
         <AbsoluteFill style={{transform: `rotateY(${(1 - flipIn) * -90}deg)`, transformOrigin: '50% 48%'}}>
           <div style={{position: 'absolute', top: 290, left: 0, width: 1080, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 44}}>

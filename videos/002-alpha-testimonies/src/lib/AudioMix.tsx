@@ -6,7 +6,7 @@ export type Sfx = {at: number; name: string; gain?: number};
 
 /** Music starts exactly 4 beats into each track (an integer number of beats keeps the beat grid aligned),
  *  so each track's own written ending decays to silence by 0:30 instead of being cut off. */
-export const MUSIC_OFFSET: Record<VideoKey, number> = {A: 72, B: 60, C: 80};
+export const MUSIC_OFFSET: Record<VideoKey, number> = {A: 80, B: 80, C: 80}; // all on track 3 (90 BPM): 4 beats = 80 frames
 
 /** Music ducked under every voice clip, the five voice clips, and the per-video sound design. */
 export const AudioMix: React.FC<{k: VideoKey; sfx: Sfx[]; musicGain?: number; duckTo?: number}> = ({

@@ -103,7 +103,7 @@ export const VideoA: React.FC = () => {
       <LightLeak at={S('d2').from} />
       <Vignette strength={0.5} />
       <Grain opacity={0.1} />
-      <AudioMix k="A" sfx={sfx} />
+      <AudioMix k="A" sfx={sfx} musicGain={0.85} />
     </AbsoluteFill>
   );
 };

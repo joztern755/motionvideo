@@ -49,7 +49,7 @@ export const A2Daniel: React.FC<{s: Scene}> = ({s}) => {
         <Dust f={f} depth={0.6} n={50} dx={orbit * 6} />
         <AbsoluteFill style={{perspective: 1400}}>
           <AbsoluteFill style={{transform: `rotateY(${orbit}deg) rotateX(14deg) translateZ(-40px)`, transformOrigin: '50% 66%'}}>
-            <Threads id="a2" f={f + 91} centerY={1300} spread={34} amp={55} waveAmp={110} highlight={IDX.daniel} boost={boost} width={2.4} />
+            <Threads id="a2" f={f + s.from} centerY={1300} spread={34} amp={55} waveAmp={110} highlight={IDX.daniel} boost={boost} width={2.4} />
           </AbsoluteFill>
         </AbsoluteFill>
         <Dust f={f} depth={2.2} n={14} seed={4} dx={orbit * 6} color="#ffe6c4" />
