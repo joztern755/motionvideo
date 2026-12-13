@@ -53,8 +53,12 @@ export const A3Leonard: React.FC<{s: Scene}> = ({s}) => {
   // origin of the dive = bowl of the "a" in "faith"
   const ox = 452;
   const oy = 1110;
+  // second camera set-up: a hard cut in tighter and lower as "faith" approaches
+  const cut = f >= 62;
+  const cam = cut ? `translate(0px, ${20 - (f - 62) * 0.3}px) scale(${1.06 + (f - 62) * 0.0004})` : `translateY(${f * 0.5}px)`;
   return (
     <AbsoluteFill style={{background: NAVY_BG, overflow: 'hidden'}}>
+     <AbsoluteFill style={{transform: cam, transformOrigin: '96px 1100px'}}>
       <AbsoluteFill style={{transformOrigin: `${ox}px ${oy}px`, transform: `scale(${1 + dive * 16})`}}>
         <Grid f={f} blur={lerp(10, 0, focus)} />
         <Threads id="a3" f={f + 181} centerY={925} spread={6} amp={14} waveAmp={60} highlight={IDX.leonard} boost={[0, 0, 0, 220 * lvl, 0, 0, 0]} width={2} glow={1.2} />
@@ -122,6 +126,7 @@ export const A3Leonard: React.FC<{s: Scene}> = ({s}) => {
           opacity: dive,
         }}
       />
+     </AbsoluteFill>
     </AbsoluteFill>
   );
 };

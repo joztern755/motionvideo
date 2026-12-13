@@ -69,6 +69,8 @@ export const VideoA: React.FC = () => {
   const ids = ['hook', 'd1', 'le', 'r1', 'd2', 'r2', 'photo', 'cta'];
   const Comp = {hook: A1Hook, d1: A2Daniel, le: A3Leonard, r1: A4Ryan, d2: A5Daniel, r2: A6Ryan, photo: A7Photo, cta: A8CTA} as const;
   const sfx: Sfx[] = [
+    {at: 0, name: 'shimmer', gain: 0.5},
+    {at: 1, name: 'tick', gain: 0.35},
     {at: S('d1').from - 78, name: 'riser', gain: 0.45},
     {at: S('d1').from - 6, name: 'whoosh', gain: 0.55},
     {at: S('d1').voiceFrom! + Math.round(2.16 * 30) - 2, name: 'shimmer', gain: 0.35},

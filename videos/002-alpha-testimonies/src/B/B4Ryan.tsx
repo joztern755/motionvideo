@@ -47,13 +47,20 @@ export const B4Ryan: React.FC<{s: Scene}> = ({s}) => {
         <Chrome gf={s.from + f} idx={idx} />
         <AbsoluteFill style={{transform: `rotate(${lerp(-1.5, 1, tilt)}deg) scale(${1.03})`}}>
           <div style={{position: 'absolute', left: 80, top: 400}}>
-            <Rise p={prog(f, st(0) - 1, st(0) + 6)}>
-              <div style={bigStyle(250)}>IT’S</div>
-            </Rise>
+            {/* ghost type is on screen from the first frame (it carries the whip-in), and fills as he says it */}
+            <div style={{position: 'relative'}}>
+              <div style={{position: 'absolute', ...bigStyle(250, 'transparent'), WebkitTextStroke: '2px rgba(12,12,12,0.22)'}}>IT’S</div>
+              <Rise p={prog(f, st(0) - 1, st(0) + 6)}>
+                <div style={bigStyle(250)}>IT’S</div>
+              </Rise>
+            </div>
             <div style={{height: 10}} />
-            <Rise p={prog(f, st(1) - 1, st(1) + 6)}>
-              <div style={bigStyle(250, RED)}>SO</div>
-            </Rise>
+            <div style={{position: 'relative'}}>
+              <div style={{position: 'absolute', ...bigStyle(250, 'transparent'), WebkitTextStroke: '2px rgba(227,18,11,0.3)'}}>SO</div>
+              <Rise p={prog(f, st(1) - 1, st(1) + 6)}>
+                <div style={bigStyle(250, RED)}>SO</div>
+              </Rise>
+            </div>
           </div>
           {/* vertical spine, reads bottom to top */}
           <div style={{position: 'absolute', left: 950 - size * 0.92, top: 1440, width: 1200, height: size, transform: 'rotate(-90deg)', transformOrigin: '0 0'}}>{letters}</div>
@@ -84,9 +91,9 @@ export const B4Ryan: React.FC<{s: Scene}> = ({s}) => {
                 {ln.map((wd) => {
                   const p = prog(f, st(wd.i) - 1, st(wd.i) + 5);
                   return wd.t === 'OPEN' ? (
-                    <Rise key={wd.t} p={p} style={{overflow: 'visible'}}>
+                    <div key={wd.t} style={{opacity: f >= st(8) - 1 ? 1 : 0, transform: `translateY(${(1 - p) * 40}px)`}}>
                       <Marker p={prog(f, st(8) + 2, st(8) + 10, ease.inOut)} size={SZ} text="OPEN" />
-                    </Rise>
+                    </div>
                   ) : (
                     <Rise key={wd.t} p={p}>
                       <div style={bigStyle(SZ)}>{wd.t}</div>

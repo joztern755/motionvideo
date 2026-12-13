@@ -31,11 +31,11 @@ const sceneStyle = (id: string, f: number, dur: number): React.CSSProperties => 
   if (id === 'd1' && f > dur - CUBE) return cube(-90 * prog(f, dur - CUBE, dur, ease.inOut));
   if (id === 'le' && f < 0) return cube(90 * (1 - prog(f, -CUBE, 0, ease.inOut)));
   if (id === 'le' && f > dur - WHIP) {
-    const p = prog(f, dur - WHIP, dur, ease.expoIn);
+    const p = prog(f, dur - WHIP, dur, ease.inOut);
     return {transform: `translateY(${-p * 1920}px)`, filter: `blur(${p * 24}px)`};
   }
   if (id === 'r1' && f < 0) {
-    const p = prog(f, -WHIP, 0, ease.expoOut);
+    const p = prog(f, -WHIP, 0, ease.inOut);
     return {transform: `translateY(${(1 - p) * 1920}px)`, filter: `blur(${(1 - p) * 24}px)`};
   }
   return {};
@@ -113,10 +113,10 @@ const GridDissolve: React.FC<{at: number}> = ({at}) => {
 const RedCover: React.FC<{at: number}> = ({at}) => {
   const f = useCurrentFrame();
   if (f < at - 9 || f > at + 10) return null;
-  const inP = prog(f, at - 9, at, ease.expoOut);
-  const outP = prog(f, at, at + 10, ease.expoIn);
-  const y = f < at ? (1 - inP) * 1980 : -outP * 1980;
-  const rot = f < at ? (1 - inP) * -6 : 0;
+  const inP = prog(f, at - 9, at - 2, ease.expoOut);
+  const outP = prog(f, at - 1, at + 8, ease.inOut);
+  const y = f < at - 1 ? (1 - inP) * 1980 : -outP * 1980;
+  const rot = f < at - 1 ? (1 - inP) * -6 : 0;
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       <div style={{position: 'absolute', left: -100, top: y - 60, width: 1280, height: 2040, background: RED, transform: `rotate(${rot}deg)`}} />
@@ -173,7 +173,7 @@ export const VideoB: React.FC = () => {
       <GridDissolve at={S('r2').from} />
       <RedCover at={S('cta').from} />
       <Grain opacity={0.08} blend="multiply" />
-      <AudioMix k="B" sfx={sfx} />
+      <AudioMix k="B" sfx={sfx} musicGain={0.78} />
     </AbsoluteFill>
   );
 };

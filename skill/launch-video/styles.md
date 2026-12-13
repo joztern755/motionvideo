@@ -83,3 +83,23 @@ and "real ending, no fade-out".
   audible at ~20s. Both are now non-negotiables in SKILL.md.
 - Rejected: 16 photo-real Higgsfield plates with AI people ("I wanted motion video, not AI
   humans"). Default from now on: no AI people unless Josh asks for them in a video's brief.
+
+### Video 2: "Alpha testimonies → Connects 2027" (Dec 2026), 3 versions built
+Shared: real voices from a group recording (Daniel ×2, Leonard, Ryan ×2), word-synced captions, the real group
+selfie ("table 14"), end card "Next year, Alpha comes to Connects. 2027" + QR. Music starts 4 beats into each track
+so its own ending lands before 0:30 (no joins).
+- **A "Seven Threads"**: Midnight Silk (deep navy, 7 glowing iridescent threads = 7 voices, Fraunces Italic +
+  Inter Tight) × Weave & Orbit. Moves: thread cascade, 3D thread orbit, depth grid + rack focus, dive through
+  the "a" of *faith*, orb with orbit rings + decode type, braid tighten + cord snap, 3D extruded "14", iris to
+  photo, card flip. Music: cinematic piano + strings, 100 BPM.
+- **B "The Words"**: Editorial Mono (warm paper grid, Archivo Condensed Black, one signal red, IBM Plex Mono
+  timecodes) × Beat-Locked Kinetic. Moves: live typing with a typo, split-flap board, red stamp, fit-to-width
+  word cards, vertical letter spine, marker swipes, falling-brick letters, 1→2→4 split grid, word mosaic of the
+  photo (photo seen through ~1,300 spoken words). Transitions: blinds, cube, vertical whip, ink bleed, grid
+  dissolve, red cover. Music: keynote electronic, 120 BPM.
+- **C "Prism"**: Liquid Glass Prism (graphite void, SVG-projected 3D glass prism, spectrum light, Manrope +
+  DM Mono) × Luxe Glide + depth of field. Moves: beam → spectrum split, dolly through glass, RGB-split converge,
+  beam-ride words, prism orbit, anamorphic flare, frosted glass slabs stack, beams recombine into white flood,
+  photo on a glass card, edge-on match cut. Transitions: blur dissolve, prism pass-by, flare wipe, frost swipe.
+  Music: luminous ambient-electronic, 90 BPM.
+- Unused board options: Dawn Duotone art style; music track 4 (gospel-house, came back 56s long).

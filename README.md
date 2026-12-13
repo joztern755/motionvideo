@@ -12,6 +12,7 @@ Motion-graphics social videos for **Kingdomcity / Alpha**, made with Claude Code
 | `prompts/launch-video-block-prompt.md` | The block prompt to copy, fill in and paste to start a new video. |
 | `prompts/launch-video-prompt-artifact.html` | Source of the pinned "Launch Video Prompt" copy page. |
 | `videos/001-testimony-funpromo/` | Video #1: Remotion project, assets, music and final render. |
+| `videos/002-alpha-testimonies/` | Video #2: three versions (A/B/C) of the Alpha → Connects 2027 invite, real voices. |
 
 ## OpenMotion (optional, locked down)
 - Copy: `joztern755/openmotion-snapshot` (plain private repo, **not a fork**, so there's no "Sync fork" button). It holds reviewed commit `05a28737dc8e12da3909219b81eda812c99a112e` (27 Nov 2026, Apache-2.0).
@@ -46,3 +47,4 @@ Fonts are bundled in `public/fonts/`, because Chromium can't load Google Fonts t
 | # | Video | Length | Style | Notes |
 |---|---|---|---|---|
 | 001 | Testimony fun promo (Nov 2026) | 30s, 9:16 | Clay × Collage, Sunday group chat | Music loop join audible at ~20s (accepted). Feedback: needs more motion variety. Now rules in the skill. |
+| 002 | Alpha testimonies → Connects 2027 (Dec 2026) | 30s, 9:16 ×3 | A Midnight Silk threads · B Editorial Mono kinetic type · C Liquid Glass Prism | Real voices + real group photo, QR verified, no music joins (tracks start 4 beats in). Josh picks one. |

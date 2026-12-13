@@ -32,6 +32,14 @@ export const A4Ryan: React.FC<{s: Scene}> = ({s}) => {
   const dolly = lerp(1, 1.07, prog(f, 0, s.dur, ease.inOut));
   const cx = 540;
   const cy = 700;
+  // three camera set-ups (hard cuts on the beat) so no framing holds longer than 2s
+  const shot = f < 55 ? 0 : f < 112 ? 1 : 2;
+  const CAM = [
+    {x: 0, y: 0, s: 1},
+    {x: 170, y: -50, s: 1.35},
+    {x: -190, y: -120, s: 0.78},
+  ][shot];
+  const local = shot === 0 ? f : shot === 1 ? f - 55 : f - 112;
   const jesus = words[12];
   const jP = spr(f, jesus.start - 1, 10, 150);
   const rings = [0, 1, 2].map((k) => {
@@ -59,11 +67,11 @@ export const A4Ryan: React.FC<{s: Scene}> = ({s}) => {
   return (
     <AbsoluteFill style={{background: NAVY_BG, overflow: 'hidden'}}>
       {/* layer 1: far stars */}
-      <AbsoluteFill style={{transform: `translateX(${drift * 0.3}px)`}}>
-        <Dust f={f} depth={0.5} n={70} seed={9} />
+      <AbsoluteFill style={{transform: `translate(${drift * 0.3 + CAM.x * 0.3}px, ${CAM.y * 0.3}px)`}}>
+        <Dust f={f} depth={0.5} n={70} seed={9 + shot} />
       </AbsoluteFill>
       {/* layer 2: orb + rings */}
-      <AbsoluteFill style={{transform: `translateX(${drift * 0.7}px) scale(${dolly})`, transformOrigin: `${cx}px ${cy}px`, perspective: 1200}}>
+      <AbsoluteFill style={{transform: `translate(${drift * 0.7 + CAM.x + (shot === 1 ? -local * 0.8 : shot === 2 ? local * 0.6 : 0)}px, ${CAM.y}px) scale(${dolly * CAM.s})`, transformOrigin: `${cx}px ${cy}px`, perspective: 1200}}>
         <div
           style={{
             position: 'absolute',
