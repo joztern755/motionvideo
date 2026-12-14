@@ -71,6 +71,21 @@ Josh: "accelerated so fast I haven't even read… Who ask u to rush everything?"
 
 ---
 
+## What the audience loves (real verdicts; use these to pick and recommend)
+- **Video 2: the whole Alpha group loved B "The Words"; nobody liked A or C.**
+  - **Loved:** words-forward editorial kinetic typography. Warm paper ground, giant readable condensed black type,
+    one signal colour (red), mono timecodes. The real quotes are the hero, word-synced and huge. Hand-made human
+    touches: a live typed hook with a real typo, struck out and answered; a stamp; a split-flap board; the group photo
+    built from the words they actually said.
+  - **Not liked:** dark, abstract, glow or 3D-object looks (A: navy with glowing threads, orb, 3D numeral;
+    C: dark glass prism, spectrum light, frosted slabs). However polished, they didn't connect.
+- **How to use this:** at Gate 1 and Gate 2, recommend concepts in B's spirit (readable, typographic, real words
+  first, light grounds, human touches), but **fresh**: new type, palette, layout system and moves, not a copy of B
+  (non-negotiable 2 still holds). Offer dark, abstract, glow or 3D-object directions rarely, and never as the recommendation.
+  Add each new video's verdict here.
+
+---
+
 ## Sound design (Josh's standing notes)
 - **No bell, chime, "sparkle" or sine-cluster accents, ever.** Before using any synthesized accent, check its
   spectrum: pitched peaks (a high peak-to-median ratio) mean it will read as a bell, so reject it. Use non-tonal air or noise.

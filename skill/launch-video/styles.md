@@ -85,6 +85,7 @@ and "real ending, no fade-out".
   humans"). Default from now on: no AI people unless Josh asks for them in a video's brief.
 
 ### Video 2: "Alpha testimonies → Connects 2027" (Dec 2026), 3 versions built
+**Audience verdict (14 Dec 2026): the whole Alpha group LOVED B "The Words"; nobody liked A or C.** B is the final video.
 Shared: real voices from a group recording (Daniel ×2, Leonard, Ryan ×2), word-synced captions, the real group
 selfie ("table 14"), end card "Next year, Alpha comes to Connects. 2027" + QR. Music starts 4 beats into each track
 so its own ending lands before 0:30 (no joins).

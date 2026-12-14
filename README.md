@@ -47,4 +47,4 @@ Fonts are bundled in `public/fonts/`, because Chromium can't load Google Fonts t
 | # | Video | Length | Style | Notes |
 |---|---|---|---|---|
 | 001 | Testimony fun promo (Nov 2026) | 30s, 9:16 | Clay × Collage, Sunday group chat | Music loop join audible at ~20s (accepted). Feedback: needs more motion variety. Now rules in the skill. |
-| 002 | Alpha testimonies → Connects 2027 (Dec 2026) | 30s, 9:16 ×3 | A Midnight Silk threads · B Editorial Mono kinetic type · C Liquid Glass Prism | Real voices + real group photo, QR verified, no music joins (tracks start 4 beats in). Josh picks one. |
+| 002 | Alpha testimonies → Connects 2027 (Dec 2026) | B 33.6s (A/C 30s), 9:16 | A Midnight Silk threads · **B Editorial Mono kinetic type (final)** · C Liquid Glass Prism | All on track 3, licensed transition SFX, QR verified. **The whole group loved B; nobody liked A or C.** |

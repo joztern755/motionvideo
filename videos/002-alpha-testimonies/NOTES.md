@@ -44,3 +44,5 @@ Three full versions of one brief, built for Josh to choose from. Each is 30s, 10
     `es-transition-<k>.mp3` is that video's 320 kbps download). Three cuts per video: full sweep (whoosh), short highpassed (swipe),
     bright highpassed (flare), each level-matched to the v1 peaks. `AudioMix` LEAD offsets put each file's peak where the v1 sound peaked.
     Licence covers that video only: download again for any new video.
+- **2026-12-14, verdict:** the whole Alpha group loved **B "The Words"**; nobody liked A or C. B
+  (`out/alpha-testimonies-connects-9x16-B-v1.mp4`, 33.6s) is the final video. Recorded in the skill as "What the audience loves".
